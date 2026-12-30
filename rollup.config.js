@@ -31,12 +31,20 @@ function terserPlugin() {
 // The TypeScript plugin's watch program intermittently leaks file watchers on
 // Node 24, keeping the event loop alive after the bundle is written (observed
 // locally: still running minutes after "created"). Exit explicitly once a
-// non-watch bundle closes; watch mode is unaffected.
+// non-watch bundle closes successfully; on failure let Rollup print the
+// error and exit non-zero. Watch mode is unaffected.
 function exitAfterBuildPlugin() {
+  let failed = false;
   return {
     name: 'exit-after-build',
+    buildEnd(error) {
+      if (error) failed = true;
+    },
+    renderError() {
+      failed = true;
+    },
     closeBundle() {
-      if (this.meta.watchMode !== true) {
+      if (this.meta.watchMode !== true && !failed) {
         process.exit(0);
       }
     },
