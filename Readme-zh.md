@@ -70,6 +70,17 @@ mindmap-plugin: basic
 4. 重启软件
 5. 打开安全模式
 
+每个 release 提供独立的 `main.js`、`manifest.json`、`styles.css` 资产，以及包含 `obsidian-enhancing-mindmap/` 文件夹（内含上述三个文件）的 `obsidian-enhancing-mindmap.zip`，可用于上面的手动安装。
+
+## 发布（维护者）
+release tag 为无 `v` 前缀的 `x.y.z`，且必须与 `manifest.json` 的 `version` 一致。本地发布：
+
+```bash
+npm version patch && git push --follow-tags
+```
+
+也可以在 Actions 页面手动运行 **Release** workflow 并输入版本号（如 `0.2.6`）；流水线会自动同步版本号、推送 tag、构建并直接发布 GitHub Release。
+
 
 ## 计划
 1. 更多的主题背景

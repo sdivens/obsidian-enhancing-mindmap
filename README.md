@@ -73,6 +73,17 @@ The plug-in only support a limited markdown format
 4. Reload Obsidian
 5. If prompted about Safe Mode, you can disable safe mode and enable the plugin.
 
+Each release provides `main.js`, `manifest.json` and `styles.css` as standalone assets, plus `obsidian-enhancing-mindmap.zip` containing an `obsidian-enhancing-mindmap` folder with those three files (for manual installation above).
+
+## Releasing (maintainers)
+Release tags are `x.y.z` without a `v` prefix and must match `manifest.json`'s `version`. Locally:
+
+```bash
+npm version patch && git push --follow-tags
+```
+
+Or run the **Release** workflow from the Actions tab and enter the version (e.g. `0.2.6`); it bumps the versions, pushes the tag, builds, and publishes the GitHub release.
+
 
 ## Plans 
 1. more theme
