@@ -1,6 +1,6 @@
 {
   "name": "obsidian-enhancing-mindmap",
-  "version": "0.2.5",
+  "version": "0.0.1",
   "description": "Edit and organize mind maps directly in Markdown within Obsidian.",
   "main": "main.js",
   "scripts": {
